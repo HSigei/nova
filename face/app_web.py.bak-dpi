@@ -1,0 +1,63 @@
+"""The web-based face. Loads the React UI in a QWebEngineView window."""
+from __future__ import annotations
+
+import sys
+from PySide6.QtCore import QUrl
+from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtWebEngineWidgets import QWebEngineView
+
+from core.config import get_token, load_config
+
+
+class WebFace(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        cfg = load_config()
+        token = get_token()
+        host = cfg["brain"]["host"]
+        port = int(cfg["brain"]["port"])
+        
+        url = f"http://{host}:{port}/ui?token={token}"
+
+        self.setWindowTitle(cfg.get("agent_name", "Nova"))
+        self.resize(900, 900)
+
+        self.web = QWebEngineView()
+        self._origin = QUrl(f"http://{host}:{port}")
+        page = self.web.page()
+        # Live voice needs the microphone; grant it to our own UI only.
+        if hasattr(page, "permissionRequested"):  # Qt 6.8+
+            page.permissionRequested.connect(self._on_permission)
+        else:
+            page.featurePermissionRequested.connect(self._on_feature)
+        self.web.setUrl(QUrl(url))
+        self.setCentralWidget(self.web)
+
+    def _ours(self, origin: QUrl) -> bool:
+        return origin.host() == self._origin.host() and origin.port() == self._origin.port()
+
+    def _on_permission(self, permission) -> None:
+        from PySide6.QtWebEngineCore import QWebEnginePermission
+        audio = permission.permissionType() == QWebEnginePermission.PermissionType.MediaAudioCapture
+        if audio and self._ours(permission.origin()):
+            permission.grant()
+        else:
+            permission.deny()
+
+    def _on_feature(self, origin: QUrl, feature) -> None:
+        from PySide6.QtWebEngineCore import QWebEnginePage
+        page = self.web.page()
+        ok = feature == QWebEnginePage.Feature.MediaAudioCapture and self._ours(origin)
+        page.setFeaturePermission(origin, feature, QWebEnginePage.PermissionPolicy.PermissionGrantedByUser if ok
+                                  else QWebEnginePage.PermissionPolicy.PermissionDeniedByUser)
+
+
+def main() -> int:
+    app = QApplication(sys.argv)
+    win = WebFace()
+    win.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,38 @@
+"""The web-based face. Loads the React UI in a QWebEngineView window."""
+from __future__ import annotations
+
+import sys
+from PySide6.QtCore import QUrl
+from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtWebEngineWidgets import QWebEngineView
+
+from core.config import get_token, load_config
+
+
+class WebFace(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        cfg = load_config()
+        token = get_token()
+        host = cfg["brain"]["host"]
+        port = int(cfg["brain"]["port"])
+        
+        url = f"http://{host}:{port}/ui?token={token}"
+
+        self.setWindowTitle(cfg.get("agent_name", "Nova"))
+        self.resize(900, 900)
+
+        self.web = QWebEngineView()
+        self.web.setUrl(QUrl(url))
+        self.setCentralWidget(self.web)
+
+
+def main() -> int:
+    app = QApplication(sys.argv)
+    win = WebFace()
+    win.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * TuffUI dark theme, values taken from tuffui.com's own stylesheet.
+ * Nova is dark-only, so :root and .dark carry the same tokens.
+ */
+:root,
+.dark {
+  color-scheme: dark;
+
+  --background: #0c0c0c;
+  --foreground: #f5f5f5;
+  --surface: #191919;
+  --surface-inset: #101010;
+  --surface-raised: #252525;
+  --border: #ffffff0f;
+  --muted-foreground: #98989b;
+  --ring: color-mix(in oklab, var(--brand) 60%, transparent);
+
+  --brand: #0a84ff;
+  --brand-foreground: #ffffff;
+  --positive: #30d158;
+  --negative: #ff453a;
+  --warning: #ff9f0a;
+  --violet: #bf5af2;
+
+  --button: linear-gradient(0deg, #fff 0%, #ababab 100%);
+  --button-hover: linear-gradient(0deg, #fff 0%, #c2c2c2 100%);
+  --button-foreground: #111111;
+  --button-edge: rgba(255, 255, 255, 0.5);
+  --button-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+  --button-secondary: linear-gradient(180deg, #1d1d1d 0%, #262626 100%);
+  --button-secondary-hover: linear-gradient(180deg, #242424 0%, #2d2d2d 100%);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+
+  /* Nova's older color names, pointed at the TuffUI palette. */
+  --color-panel: var(--surface-inset);
+  --color-elevated: var(--surface-raised);
+  --color-muted: var(--muted-foreground);
+  --color-accent: var(--brand);
+  --color-violet: var(--violet);
+  --color-ok: var(--positive);
+  --color-warn: var(--warning);
+  --color-danger: var(--negative);
+
+  --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 45%, transparent);
+    color: var(--foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ffffff14;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff2e;
+    background-clip: padding-box;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Nova's own building blocks, restyled to match TuffUI. */
+@utility tuff-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background,color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility tuff-btn-primary {
+  @apply tuff-btn;
+  background-image: var(--button);
+  color: var(--button-foreground);
+  box-shadow: inset 0 0 0 1px var(--button-edge), var(--button-shadow);
+  &:hover {
+    background-image: var(--button-hover);
+  }
+}
+
+@utility tuff-btn-ghost {
+  @apply tuff-btn bg-transparent text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground active:bg-foreground/[0.1];
+}
+
+@utility tuff-btn-danger {
+  @apply tuff-btn bg-negative/10 text-negative hover:bg-negative/15 active:bg-negative/25;
+}
+
+@utility tuff-input {
+  @apply w-full rounded-xl bg-foreground/[0.05] px-3 py-2 text-sm text-foreground outline-none transition-colors duration-150 placeholder:text-muted-foreground focus-visible:bg-foreground/[0.08] focus-visible:ring-2 focus-visible:ring-ring;
+}
+
+@utility tuff-card {
+  @apply rounded-2xl bg-surface;
+}
+
+@utility tuff-pill {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+@utility tuff-pill-ok {
+  @apply tuff-pill bg-positive/15 text-positive;
+}
+
+@utility tuff-pill-warn {
+  @apply tuff-pill bg-warning/15 text-warning;
+}
+
+@utility tuff-pill-danger {
+  @apply tuff-pill bg-negative/15 text-negative;
+}
+
+@utility tuff-pill-muted {
+  @apply tuff-pill bg-foreground/[0.06] text-muted-foreground;
+}
+
+@utility tuff-pill-accent {
+  @apply tuff-pill bg-brand/15 text-brand;
+}
+
+@utility tuff-tooltip {
+  @apply absolute z-50 rounded-lg bg-surface-raised px-2 py-1 text-xs text-foreground shadow-lg;
+}
+
+@utility tuff-divider {
+  @apply h-px bg-foreground/[0.06];
+}
+
+@utility tuff-scroll-area {
+  @apply overflow-y-auto;
+  scrollbar-width: thin;
+}
+
+@utility tuff-status-dot {
+  @apply relative h-2 w-2 rounded-full;
+}
+
+@utility mono {
+  @apply font-mono text-xs;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer components {
+  .tuff-status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+  .tuff-status-dot.ok::after {
+    background: var(--positive);
+  }
+  .tuff-status-dot.warn::after {
+    background: var(--warning);
+  }
+
+  .prose {
+    @apply text-sm leading-relaxed;
+  }
+  .prose code:not(pre code) {
+    @apply rounded-md bg-foreground/[0.07] px-1.5 py-0.5 font-mono text-xs text-foreground;
+  }
+  .prose pre {
+    @apply overflow-x-auto rounded-xl bg-surface-inset p-3;
+  }
+  .prose pre code {
+    @apply text-sm leading-relaxed;
+  }
+  .prose a {
+    @apply text-brand underline-offset-2 hover:underline;
+  }
+  .prose ul,
+  .prose ol {
+    @apply my-2 space-y-1 pl-5;
+  }
+  .prose ul {
+    @apply list-disc;
+  }
+  .prose ol {
+    @apply list-decimal;
+  }
+  .prose blockquote {
+    @apply border-l-2 border-foreground/20 pl-3 text-muted-foreground italic;
+  }
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    @apply font-semibold text-foreground;
+  }
+  .prose h1 {
+    @apply text-base;
+  }
+  .prose h2,
+  .prose h3 {
+    @apply text-sm;
+  }
+  .prose h4 {
+    @apply text-xs;
+  }
+}
+
+@keyframes bounce-dots {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-bounce-dots > span {
+  animation: bounce-dots 1.2s infinite ease-in-out both;
+}
+.animate-bounce-dots > span:nth-child(2) {
+  animation-delay: 150ms;
+}
+.animate-bounce-dots > span:nth-child(3) {
+  animation-delay: 300ms;
+}
