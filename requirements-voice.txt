@@ -1,0 +1,5 @@
+# Installed one by one (with error reporting) by: python tools/install_voice.py
+numpy
+faster-whisper
+sounddevice
+piper-tts

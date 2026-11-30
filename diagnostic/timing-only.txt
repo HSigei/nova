@@ -1,0 +1,15 @@
+﻿
+2026-11-16 21:17:03,304 INFO brain.server: GEN_START text='hi'
+2026-11-16 21:17:03,304 INFO brain.server: GEN_LOCK_WAIT after 0.00s
+2026-11-16 21:17:03,304 INFO brain.server: GEN_LOCK_ACQUIRED after 0.00s
+2026-11-16 21:17:03,324 INFO brain.server: GEN_LLM_CALL_START after 0.02s tools=0 msgs=11
+2026-11-16 21:17:03,324 INFO brain.server: GEN_LLM_CALL_ENTERED after 0.02s
+2026-11-16 21:17:03,327 INFO brain.backends: OPENROUTER_REQUEST_START model=google/gemini-2.5-flash tools=0 msgs=11 
+payload_kb=5
+2026-11-16 21:17:05,426 INFO brain.backends: OPENROUTER_FIRST_BYTE after 2.1s
+2026-11-16 21:17:05,521 INFO brain.backends: OPENROUTER_STREAM_END total=2.2s first_byte=2.1s
+2026-11-16 21:17:26,548 INFO brain.server: GEN_START text='Run the command Get-Date'
+2026-11-16 21:17:26,549 INFO brain.server: GEN_LOCK_WAIT after 0.00s
+2026-11-16 21:17:26,549 INFO brain.server: GEN_LOCK_ACQUIRED after 0.00s
+
+

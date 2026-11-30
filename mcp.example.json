@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Users/Harry/Documents"
+      ]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "disabled": true
+    },
+    "remote-example": {
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EXAMPLE_TOKEN}"
+      },
+      "disabled": true
+    },
+    "serena": {
+      "command": "${USERPROFILE}/.local/bin/serena.exe",
+      "args": [
+        "start-mcp-server",
+        "--context",
+        "${NOVA_HOME}/serena/nova.yml",
+        "--agent-interface",
+        "tools",
+        "--enable-web-dashboard",
+        "false",
+        "--open-web-dashboard",
+        "false",
+        "--log-level",
+        "WARNING"
+      ],
+      "start_timeout": 90,
+      "timeout": 180,
+      "trust": true,
+      "hide_tools": [
+        "initial_instructions"
+      ],
+      "disabled": true
+    }
+  }
+}

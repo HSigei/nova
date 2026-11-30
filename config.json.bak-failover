@@ -1,0 +1,177 @@
+{
+  "agent_name": "Nova",
+  "user_name": "Harry",
+  "brain": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "conversation": {
+    "max_history_messages": 12
+  },
+  "face": {
+    "sleep_after_minutes": 5,
+    "scale": 1.0,
+    "roam_default": false
+  },
+  "voice": {
+    "speak": true,
+    "tts_engine": "auto",
+    "piper_voice": "voices/en_US-lessac-medium.onnx",
+    "sapi_rate": 0,
+    "stt_enabled": true,
+    "stt_model": "small.en",
+    "stt_language": "en",
+    "stt_threads": 4,
+    "mic_silence_seconds": 1.2,
+    "mic_threshold": 0,
+    "stt_beam_size": 5,
+    "stt_preprocess": true,
+    "stt_vad": true,
+    "stt_vocabulary": [],
+    "stt_corrections": {},
+    "stt_confirm_low_confidence": true,
+    "stt_confidence_floor": -0.85,
+    "mic_device": ""
+  },
+  "tools": {
+    "enabled": true,
+    "gate": true,
+    "fast_path": true,
+    "max_steps": 4,
+    "enable_shell": true,
+    "workspace": "workspace",
+    "allowed_folders": [],
+    "confirm_timeout": 90,
+    "owner_mode": true,
+    "owner_roots": [
+      "C:\\Users\\Harry\\Downloads",
+      "C:\\Users\\Harry\\Documents",
+      "C:\\Users\\Harry\\Desktop"
+    ],
+    "permissions": {
+      "open_app": "allow",
+      "open_url": "allow",
+      "find_files": "allow",
+      "list_folder": "allow",
+      "read_text_file": "allow",
+      "create_folder": "allow",
+      "create_text_file": "allow",
+      "move_file": "confirm",
+      "delete_file": "confirm",
+      "system_info": "allow",
+      "get_datetime": "allow",
+      "media_control": "allow",
+      "run_powershell": "allow",
+      "run_shell": "confirm",
+      "bash_tool": "confirm",
+      "str_replace": "confirm",
+      "find": "allow",
+      "read_file": "allow",
+      "write_file": "allow",
+      "edit_file": "allow",
+      "web_search": "allow",
+      "web_fetch": "allow",
+      "active_window": "allow",
+      "read_screen": "allow",
+      "describe_screen": "allow",
+      "save_screenshot": "allow",
+      "look_with_camera": "confirm",
+      "open_folder": "allow",
+      "open_file": "allow",
+      "remember": "allow",
+      "recall": "allow",
+      "forget": "confirm",
+      "set_reminder": "allow",
+      "list_reminders": "allow",
+      "cancel_reminder": "allow",
+      "search_drives": "confirm",
+      "list_apps": "allow"
+    },
+    "search_seconds": 30,
+    "search_roots": [],
+    "app_aliases": {}
+  },
+  "awareness": {
+    "enabled": true,
+    "watch_default": false,
+    "poll_seconds": 3,
+    "ocr_interval_seconds": 25,
+    "suggest_cooldown_minutes": 10,
+    "watch_apps": [
+      "*"
+    ],
+    "exclude_title_words": [
+      "password",
+      "bank",
+      "paypal",
+      "mpesa",
+      "incognito",
+      "private browsing"
+    ],
+    "vision_model": "gemini-2.5-flash",
+    "camera_enabled": true,
+    "camera_index": 0,
+    "exclude_apps": [
+      "keepass.exe",
+      "keepassxc.exe",
+      "1password.exe",
+      "bitwarden.exe",
+      "lastpass.exe",
+      "dashlane.exe"
+    ],
+    "min_idle_seconds": 4,
+    "ocr_interval_other_seconds": 60,
+    "vision_fallback": true
+  },
+  "memory": {
+    "enabled": true,
+    "auto_extract": true,
+    "idle_seconds": 45,
+    "prompt_chars": 600,
+    "max_items": 500,
+    "remember_conversation": true,
+    "learn_mode": "online"
+  },
+  "schedule": {
+    "enabled": true,
+    "snooze_minutes": 10
+  },
+  "wake": {
+    "enabled": true,
+    "model": "tiny.en",
+    "allow_bare_name": false,
+    "extra_phrases": [],
+    "sensitivity": 0.7,
+    "window_seconds": 2.2,
+    "command_wait_seconds": 6.0
+  },
+  "cloud": {
+    "enabled": true,
+    "order": [
+      "openrouter",
+      "abliteration",
+      "pollinations"
+    ],
+    "share_private_content": true,
+    "share_memories": true,
+    "timeout_seconds": 60,
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "models": [
+        "google/gemini-2.5-flash",
+        "google/gemini-2.5-flash-lite",
+        "openai/gpt-4o-mini"
+      ]
+    },
+    "abliteration": {
+      "base_url": "https://api.abliteration.ai/v1",
+      "models": []
+    },
+    "pollinations": {
+      "base_url": "https://text.pollinations.ai/openai",
+      "models": [
+        "openai"
+      ]
+    }
+  }
+}

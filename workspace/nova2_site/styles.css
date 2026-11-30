@@ -1,0 +1,200 @@
+﻿/* hallmark: theme=atelier Â· shape=bento-grid Â· hero=split-studio Â· nav=sticky Â· footer=minimal Â· imagery=none Â· photos=none Â· entry=nova2_site */
+@import url('./tokens.css');
+@import url('./base.css');
+/* Hallmark Components & Layout */
+body {
+background: var(--color-paper);
+color: var(--color-ink);
+font-family: var(--font-body);
+}
+.banner {
+background: var(--color-accent);
+color: var(--color-accent-ink);
+padding: var(--space-xs) 0;
+font-size: var(--text-xs);
+font-weight: 500;
+}
+.banner__in {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.banner a {
+text-decoration: underline;
+color: inherit;
+}
+.bar {
+position: sticky;
+top: 0;
+z-index: var(--z-sticky-nav);
+background: color-mix(in oklab, var(--color-paper) 85%, transparent);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--color-rule);
+padding: var(--space-md) 0;
+}
+.bar__in {
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.wordmark {
+font-family: var(--font-display);
+font-size: var(--text-lg);
+font-weight: 700;
+text-decoration: none;
+letter-spacing: var(--tracking-display);
+}
+.bar__links {
+display: flex;
+gap: var(--space-xl);
+list-style: none;
+margin: 0;
+padding: 0;
+}
+.bar__links a {
+text-decoration: none;
+color: var(--color-ink-2);
+font-size: var(--text-sm);
+font-weight: 500;
+transition: color var(--dur-short) var(--ease-out);
+}
+.bar__links a:hover {
+color: var(--color-ink);
+}
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: var(--space-xs) var(--space-lg);
+border-radius: var(--radius-pill);
+font-size: var(--text-sm);
+font-weight: 500;
+text-decoration: none;
+cursor: pointer;
+transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+border: 1px solid transparent;
+}
+.btn--primary {
+background: var(--color-accent);
+color: var(--color-accent-ink);
+}
+.btn--primary:hover {
+opacity: 0.9;
+transform: translateY(-1px);
+}
+.btn--quiet {
+background: transparent;
+color: var(--color-ink);
+border-color: var(--color-rule-2);
+}
+.btn--quiet:hover {
+background: var(--color-paper-2);
+border-color: var(--color-ink-2);
+}
+.hero {
+padding: var(--section-gap) 0 var(--section-gap-s) 0;
+background: radial-gradient(circle at 80% 20%, var(--color-accent-wash) 0%, transparent 60%);
+}
+.hero__grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--space-xl);
+align-items: center;
+}
+.hero h1 {
+margin-bottom: var(--space-md);
+}
+.hero .lead {
+margin-bottom: var(--space-xl);
+color: var(--color-ink-2);
+}
+.actions {
+display: flex;
+gap: var(--space-md);
+flex-wrap: wrap;
+}
+.stage {
+padding: var(--section-gap-s) 0;
+border-top: 1px solid var(--color-rule);
+}
+.stage h2 {
+margin-bottom: var(--space-2xl);
+text-align: center;
+}
+.features-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: var(--space-xl);
+}
+@media (max-width: 48rem) {
+.features-grid { grid-template-columns: 1fr; }
+.bar__links { display: none; }
+}
+.feature {
+background: var(--color-paper-2);
+border: 1px solid var(--color-rule);
+border-radius: var(--radius-card);
+padding: var(--space-xl);
+box-shadow: var(--shadow-card);
+}
+.feature h3 {
+margin-bottom: var(--space-xs);
+font-size: var(--text-lg);
+color: var(--color-ink);
+}
+.feature p {
+color: var(--color-muted);
+}
+.close {
+padding: var(--section-gap) 0;
+background: var(--color-graphite);
+color: var(--color-graphite-ink);
+border-top: 1px solid var(--color-rule);
+}
+.close__grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: var(--space-2xl);
+align-items: center;
+}
+@media (max-width: 48rem) {
+.close__grid { grid-template-columns: 1fr; }
+}
+.close h2 {
+color: var(--color-graphite-ink);
+margin-bottom: var(--space-xs);
+}
+.close .lead {
+color: var(--color-graphite-muted);
+}
+.signup {
+display: flex;
+flex-direction: column;
+gap: var(--space-xs);
+}
+.signup label {
+font-size: var(--text-sm);
+font-weight: 500;
+color: var(--color-graphite-ink);
+}
+.signup__row {
+display: flex;
+gap: var(--space-xs);
+}
+.signup input {
+flex: 1;
+background: var(--color-graphite-2);
+border: 1px solid color-mix(in oklab, var(--color-graphite-ink) 20%, transparent);
+color: var(--color-graphite-ink);
+padding: var(--space-sm) var(--space-md);
+border-radius: var(--radius-input);
+}
+.signup input:focus {
+outline: 2px solid var(--color-accent-2);
+outline-offset: 2px;
+}
+
+/* Active and Disabled states */
+:active { transform: translateY(1px); }
+:disabled { opacity: 0.5; cursor: not-allowed; }
+

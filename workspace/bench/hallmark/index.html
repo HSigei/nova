@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSmart Garage — Nairobi's Precision Auto Care</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">OSmart Garage</div>
+            <nav class="site-nav">
+                <a href="#services">Services</a>
+                <a href="#diagnostics">Diagnostics</a>
+                <a href="#location">Location</a>
+                <a href="#booking" class="nav-cta">Book Service</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1>Precision diagnostics and expert repair in Nairobi.</h1>
+                    <p>Transparent pricing, genuine parts, and master technicians dedicated to keeping your vehicle at peak performance.</p>
+                    <div class="hero-actions">
+                        <a href="#booking" class="btn primary">Book an Appointment</a>
+                        <a href="tel:+254700000000" class="btn secondary">Call Workshop</a>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="card-metric">
+                        <span class="metric-num">100%</span>
+                        <span class="metric-label">Transparent diagnostic reports</span>
+                    </div>
+                    <div class="card-metric">
+                        <span class="metric-num">OEM</span>
+                        <span class="metric-label">Genuine parts warranty</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>Advanced Diagnostics</h3>
+                        <p>Dealer-level electronic scanning and fault finding for European, Japanese, and local models.</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>Scheduled Maintenance</h3>
+                        <p>Logbook servicing, fluid changes, brake inspection, and preventative tune-ups.</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>Engine & Transmission</h3>
+                        <p>Complex mechanical overhaul, precision tuning, and gearbox servicing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="booking-section">
+            <div class="container booking-container">
+                <h2>Book Your Service</h2>
+                <p>Fill out the form below and our workshop supervisor will confirm your slot within 15 minutes.</p>
+                <form class="booking-form" onsubmit="event.preventDefault(); alert('Booking request received. We will call you shortly.');">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="+254 7XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle">Vehicle Make & Model</label>
+                        <input type="text" id="vehicle" required placeholder="e.g. Toyota Prado / Subaru Forester">
+                    </div>
+                    <div class="form-group">
+                        <label for="service-type">Select Service</label>
+                        <select id="service-type">
+                            <option>General Service</option>
+                            <option>Diagnostic Scan</option>
+                            <option>Brake Inspection / Repair</option>
+                            <option>Engine Mechanical</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn primary full">Submit Booking Request</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; OSmart Garage Nairobi. All rights reserved.</p>
+            <p>Industrial Area / Ngong Road, Nairobi, Kenya</p>
+        </div>
+    </footer>
+</body>
+</html>

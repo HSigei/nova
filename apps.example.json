@@ -1,0 +1,21 @@
+{
+  "_about": "Copy to apps.json to teach Nova your own apps. 'name' is what she calls it, 'aliases' are other ways you say it, 'path' is the program to start (a full path; %LOCALAPPDATA% style variables work). 'web' is an optional website to open if the program is missing. Changes are picked up automatically, no restart needed.",
+  "apps": [
+    {
+      "name": "My Game",
+      "aliases": [
+        "the game",
+        "mg"
+      ],
+      "path": "D:\\Games\\MyGame\\MyGame.exe"
+    },
+    {
+      "name": "School Portal",
+      "aliases": [
+        "portal",
+        "my portal"
+      ],
+      "web": "https://example.com/portal"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Create Note</title></head>
+<body>
+    <h1>New Note</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Title: <input type="text" name="title"></label><br>
+        <label>Body: <textarea name="body"></textarea></label><br>
+        <button type="submit">Save</button>
+    </form>
+    <a href="{% url 'note_list' %}">Back to list</a>
+</body>
+</html>

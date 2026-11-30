@@ -1,0 +1,3 @@
+file6.bin 250000
+sub/deep.log 180000
+file1.bin 120000

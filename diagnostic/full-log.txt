@@ -1,0 +1,31 @@
+﻿2026-11-16 21:16:53,607 INFO uvicorn.error: Started server process [30052]
+2026-11-16 21:16:53,607 INFO uvicorn.error: Waiting for application startup.
+2026-11-16 21:16:53,610 INFO brain.server: Online brains: openrouter, pollinations
+2026-11-16 21:16:53,707 INFO brain.server: Tools: delete_file, move_file, open_app, list_apps, close_app, close_window, list_windows, open_url, find, read_file, write_file, edit_file, undo, glob, grep, open_path, run_shell, web_search, web_fetch, system_info, get_datetime, media_control, find_skill, use_skill, set_reminder, list_reminders, cancel_reminder, remember, recall, forget, active_window, read_screen, describe_screen, save_screenshot, look_with_camera, bash_tool, view, create_file, str_replace (folders: C:\Users\Harry\Desktop, C:\Users\Harry\Documents, C:\Users\Harry\Downloads, C:\Users\Harry\Downloads\nova2\workspace)
+2026-11-16 21:16:53,707 INFO brain.server: Brain ready on 127.0.0.1:8765
+2026-11-16 21:16:53,708 INFO uvicorn.error: Application startup complete.
+2026-11-16 21:16:53,710 INFO uvicorn.error: Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+2026-11-16 21:16:59,085 INFO uvicorn.access: 127.0.0.1:56670 - "GET /ui?token=I3tc72qP326BZsdT1ol8RTp5l0xkYO0i HTTP/1.1" 200
+2026-11-16 21:16:59,116 INFO uvicorn.access: 127.0.0.1:56670 - "GET /ui/assets/index-tWcOcFuf.js HTTP/1.1" 200
+2026-11-16 21:16:59,120 INFO uvicorn.access: 127.0.0.1:56671 - "GET /ui/assets/index-BcGRXOGj.css HTTP/1.1" 200
+2026-11-16 21:16:59,328 INFO uvicorn.error: ('127.0.0.1', 56672) - "WebSocket /ws?token=I3tc72qP326BZsdT1ol8RTp5l0xkYO0i" [accepted]
+2026-11-16 21:16:59,333 INFO uvicorn.error: connection open
+2026-11-16 21:16:59,336 INFO brain.server: Face connected (brain_ok=True)
+2026-11-16 21:16:59,351 INFO uvicorn.error: ('127.0.0.1', 56673) - "WebSocket /ws?token=I3tc72qP326BZsdT1ol8RTp5l0xkYO0i" [accepted]
+2026-11-16 21:16:59,352 INFO uvicorn.error: connection open
+2026-11-16 21:16:59,353 INFO brain.server: Face connected (brain_ok=True)
+2026-11-16 21:17:01,974 INFO brain.voice: Voice output: Piper
+2026-11-16 21:17:03,304 INFO brain.server: GEN_START text='hi'
+2026-11-16 21:17:03,304 INFO brain.server: GEN_LOCK_WAIT after 0.00s
+2026-11-16 21:17:03,304 INFO brain.server: GEN_LOCK_ACQUIRED after 0.00s
+2026-11-16 21:17:03,324 INFO brain.server: GEN_LLM_CALL_START after 0.02s tools=0 msgs=11
+2026-11-16 21:17:03,324 INFO brain.server: GEN_LLM_CALL_ENTERED after 0.02s
+2026-11-16 21:17:03,327 INFO brain.backends: OPENROUTER_REQUEST_START model=google/gemini-2.5-flash tools=0 msgs=11 payload_kb=5
+2026-11-16 21:17:05,425 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-16 21:17:05,426 INFO brain.backends: OPENROUTER_FIRST_BYTE after 2.1s
+2026-11-16 21:17:05,521 INFO brain.backends: OPENROUTER_STREAM_END total=2.2s first_byte=2.1s
+2026-11-16 21:17:06,952 INFO brain.voice: Speech recognition ready (C:\Users\Harry\Downloads\nova2\models\whisper-small.en)
+2026-11-16 21:17:07,404 INFO brain.voice: Wake-word listening ready (C:\Users\Harry\Downloads\nova2\models\whisper-tiny.en)
+2026-11-16 21:17:26,548 INFO brain.server: GEN_START text='Run the command Get-Date'
+2026-11-16 21:17:26,549 INFO brain.server: GEN_LOCK_WAIT after 0.00s
+2026-11-16 21:17:26,549 INFO brain.server: GEN_LOCK_ACQUIRED after 0.00s

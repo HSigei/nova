@@ -1,0 +1,13 @@
+{
+  "_about": "Copy to skills.json to edit by hand, or just tell Nova: 'create a skill called work mode that opens chrome and notepad'.",
+  "skills": [
+    {
+      "name": "work mode",
+      "steps": [
+        {"tool": "open_app", "args": {"name": "notepad"}},
+        {"tool": "open_folder", "args": {"path": "henry"}},
+        {"tool": "media_control", "args": {"action": "mute"}}
+      ]
+    }
+  ]
+}

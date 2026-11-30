@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+body {
+  background-color: #F8F6F0;
+  color: #1A1A1A;
+  font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}

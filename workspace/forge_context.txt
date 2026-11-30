@@ -1,0 +1,96 @@
+Forge CLI - Model Configuration Context
+
+This document summarizes the model configuration mechanisms within the Forge CLI application, based on the analysis of `README.md`, `docs/index.html`, `forgecli/cli.py`, and `forgecli/config.py`.
+
+**1. Core Concepts**
+
+*   **Forge:** A terminal-based coding agent that interacts with AI models to read/edit files and run commands.
+*   **Providers:** AI model services (e.g., Groq, NVIDIA, OpenRouter, Gemini). Forge supports multiple providers and API keys for failover.
+*   **Models:** Specific AI models offered by providers (e.g., `qwen/qwen3-32b`, `gemini-2.5-flash`).
+*   **Failover:** If one provider/key is busy or fails, Forge automatically switches to the next available one.
+*   **Configuration Hierarchy:** Settings are applied in a specific order:
+    1.  Environment Variables (lowest precedence)
+    2.  KeyVault (stored API keys and custom providers)
+    3.  User Preferences (highest precedence, set via in-chat commands)
+
+**2. Configuration Locations**
+
+*   **Application Directory (`APP_DIR`):** The root of the Forge CLI installation.
+    *   `.env`: Can contain environment variables for global settings.
+*   **Home Directory (`HOME_DIR`):** `~/.forge` (e.g., `C:\Users\Harry\.forge` on Windows).
+    *   `.env`: User-specific environment variables.
+    *   `config.json`: Stores user preferences, including chosen models and pinned providers.
+    *   `keys.json`: Stores API keys if the OS keychain is not used.
+
+**3. Methods of Model Configuration**
+
+**3.1. Environment Variables**
+
+Environment variables offer a flexible way to configure Forge globally or for specific runs. They are loaded from `.env` files in `APP_DIR` and `HOME_DIR`, with actual environment variables taking precedence.
+
+*   **`FORGE_PROVIDERS`**: Comma-separated list of provider names, defining the failover order (e.g., `FORGE_PROVIDERS=groq,nvidia,openrouter`).
+*   **`<PROVIDER_NAME>_API_KEYS`**: Comma-separated API keys for a specific provider (e.g., `GROQ_API_KEYS=gsk_key1,gsk_key2`).
+*   **`<PROVIDER_NAME>_BASE_URL`**: Custom base URL for a provider's API.
+*   **`<PROVIDER_NAME>_MODEL`**: Default model to use for a specific provider.
+*   **`<PROVIDER_NAME>_MODELS`**: Comma-separated list of extra models available for a provider.
+*   **`FORGE_MAX_TOKENS`**: Maximum tokens for model responses.
+*   **`FORGE_TIMEOUT`**: Seconds of silence before a provider is skipped during failover.
+*   **`FORGE_STREAM`**: Enable/disable streaming replies.
+*   **`FORGE_ROUTING`**: `quality` (most capable first, default) or `speed` (fastest first).
+*   **`FORGE_KEYLESS`**: `0` to disable keyless providers (kilo, llm7, ovh).
+*   **`FORGE_APPROVAL`**: `smart` (default), `ask`, or `auto` for approval mode.
+*   Many other `FORGE_` prefixed variables for fine-tuning behavior (e.g., `FORGE_MAX_WAIT`, `FORGE_MAX_AGENTS`).
+
+**3.2. Command-Line Arguments**
+
+These arguments allow for temporary, per-run model configuration, overriding environment variables and preferences for that specific execution.
+
+*   **`forge -m <model>`**: Use a specific model for the current run (e.g., `forge -m groq:qwen/qwen3-32b`).
+*   **`forge -p <provider>`**: Use only one provider for the current run (e.g., `forge -p openrouter`).
+
+**3.3. In-Chat Commands**
+
+Interactive commands within the Forge CLI allow users to manage models and providers during a session. Changes made via these commands are saved to `~/.forge/config.json` and persist across sessions.
+
+*   **`/model`**: Show the current model.
+*   **`/model <provider> <model>`**: Switch to a different model for a provider.
+*   **`/models [provider] [filter]`**: List available models.
+*   **`/provider <name|auto>`**: Pin to a specific provider or revert to automatic failover.
+*   **`/keys [add|test|remove]`**: Manage API keys.
+*   **`/setup`**: Interactive wizard to add API keys.
+*   **`/roster`**: Display information about model capabilities.
+
+**4. Model Resolution Logic (`resolve_model_choice` in `forgecli/cli.py`)**
+
+This function handles the parsing and matching of user input for the `/model` command. It supports:
+
+*   **Explicit Provider and Model:** `provider:model` or `provider model`.
+*   **Model Name Only:** Attempts to find the best match across known providers.
+*   **Substrings and Typos:** Uses fuzzy matching to suggest or select models.
+*   **Active Provider Priority:** If a model name is ambiguous, the currently active provider's models are prioritized.
+
+**5. Provider and Model Definitions (`forgecli/config.py`)**
+
+*   **`KNOWN_PROVIDERS`**: A dictionary mapping provider names to their base URLs and default models.
+*   **`KEYLESS`**: A dictionary listing providers that do not require API keys and their additional models.
+*   **`ProviderConfig` Dataclass**: Stores the configuration for each active provider, including its name, base URL, selected model, API keys, and a list of other available models.
+*   **`Settings` Dataclass**: Encapsulates all of Forge's operational settings, including a list of `ProviderConfig` objects.
+
+**6. API Key Management (`keyvault` module)**
+
+*   Forge uses a `keyvault` module (imported in `config.py`) to securely store API keys.
+*   It prioritizes the OS keychain when available.
+*   If no keychain is available, keys are stored in `~/.forge/keys.json`.
+*   Pasted keys are redacted before being sent to models or saved in logs.
+
+**7. Failover Mechanism**
+
+*   Providers are tried in the order specified by `FORGE_PROVIDERS`.
+*   Each provider can have up to 4 API keys.
+*   Rate limits are applied per model per key.
+*   Silent or failing providers are temporarily skipped.
+*   If all models are resting, Forge waits for the first one to become available.
+*   Models that report conversations as too large are remembered, and Forge attempts to trim context.
+*   Models are ranked by a capability score, which can influence routing (`FORGE_ROUTING=quality`).
+
+This context provides a comprehensive understanding of how models are configured and managed within the Forge CLI, enabling effective interaction and troubleshooting.

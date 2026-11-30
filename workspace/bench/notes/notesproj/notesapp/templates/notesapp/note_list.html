@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Notes List</title></head>
+<body>
+    <h1>Notes</h1>
+    <a href="{% url 'note_create' %}">Create Note</a>
+    <ul>
+    {% for note in notes %}
+        <li><strong>{{ note.title }}</strong>: {{ note.body }} ({{ note.created }})</li>
+    {% empty %}
+        <li>No notes yet.</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

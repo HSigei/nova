@@ -1,0 +1,61 @@
+
+version: '3.8'
+
+services:
+  edgecore:
+    build: .
+    ports:
+      - "8080:8080"
+    command: python -m edgecore.main
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+
+  backend1:
+    image: python:3.10-slim
+    command: >
+      sh -c "pip install fastapi uvicorn && python -c '
+      import uvicorn, time
+      from fastapi import FastAPI
+      app = FastAPI()
+      @app.get("/{path:path}")
+      def h(path: str): return {"backend": "backend-1", "path": f"/{path}"}
+      @app.get("/health")
+      def health(): return {"status": "healthy"}
+      uvicorn.run(app, host="0.0.0.0", port=8001)
+      '"
+    ports:
+      - "8001:8001"
+
+  backend2:
+    image: python:3.10-slim
+    command: >
+      sh -c "pip install fastapi uvicorn && python -c '
+      import uvicorn
+      from fastapi import FastAPI
+      app = FastAPI()
+      @app.get("/{path:path}")
+      def h(path: str): return {"backend": "backend-2", "path": f"/{path}"}
+      @app.get("/health")
+      def health(): return {"status": "healthy"}
+      uvicorn.run(app, host="0.0.0.0", port=8002)
+      '"
+    ports:
+      - "8002:8002"
+
+  backend3:
+    image: python:3.10-slim
+    command: >
+      sh -c "pip install fastapi uvicorn && python -c '
+      import uvicorn
+      from fastapi import FastAPI
+      app = FastAPI()
+      @app.get("/{path:path}")
+      def h(path: str): return {"backend": "backend-3", "path": f"/{path}"}
+      @app.get("/health")
+      def health(): return {"status": "healthy"}
+      uvicorn.run(app, host="0.0.0.0", port=8003)
+      '"
+    ports:
+      - "8003:8003"
