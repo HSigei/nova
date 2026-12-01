@@ -8245,7 +8245,7 @@ brain\tools\apps.py:187: _a("Todoist", "todoist|to doist", "todoist.exe", "https
 ##### FILE: brain\tools\search.py  (144 lines)
     1| """Searching every drive for a file or folder by name (never by content).
     2| 
-    3| Breadth-first, so things near the top of a drive (like D:\\Henry) are found in a second or two. It stops on a
+    3| Breadth-first, so things near the top of a drive (like D:\\example) are found in a second or two. It stops on a
     4| time budget, skips system and junk folders, and never follows shortcuts/links.
     5| """
     6| from __future__ import annotations
@@ -8276,7 +8276,7 @@ brain\tools\apps.py:187: _a("Todoist", "todoist|to doist", "todoist.exe", "https
    31| 
    32| 
    33| def clean_query(raw: str) -> tuple[str, str]:
-   34|     """('the Henry folder' style text) -> (name to look for, kind). Kind is folder/file/any."""
+   34|     """('the example folder' style text) -> (name to look for, kind). Kind is folder/file/any."""
    35|     q = str(raw or "").strip().strip('"').strip("'")
    36|     kind = "any"
    37|     if FOLDER_WORDS.search(q):
@@ -14123,7 +14123,7 @@ brain\tools\apps.py:187: _a("Todoist", "todoist|to doist", "todoist.exe", "https
 {"time": "2026-11-10 14:36:05", "turn": 41, "tool": "delete_file", "args": "{\"path\": \"C:\\\\Users\\\\user\\\\Downloads\\\\get-realistic-assets (2).ps1\"}", "decision": "declined", "ok": false, "result": ""}
 {"time": "2026-11-15 09:52:43", "turn": 2, "tool": "search_drives", "args": "{\"query\": \"phase 1 upto phase 4.md\", \"kind\": \"file\", \"drive\": \"\"}", "decision": "confirmed", "ok": true, "result": "I searched C:, D:, E: and found no file like 'phase 1 upto phase 4.md'. I ran out of time before finishing, so there may be more to search."}
 {"time": "2026-11-15 09:52:43", "turn": 2, "tool": "find_files", "args": "{\"folder\": \"\", \"query\": \"phase 1 upto phase 4.md\"}", "decision": "allowed", "ok": true, "result": "I searched C:, D:, E: and found no file like 'phase 1 upto phase 4.md'. I ran out of time before finishing, so there may be more to search."}
-{"time": "2026-11-15 09:55:26", "turn": 4, "tool": "list_folder", "args": "{\"folder\": \"C:\\\\Users\\\\Henry\\\\Documents\\\\nova2\"}", "decision": "access-declined", "ok": false, "result": "C:\\Users\\Henry\\Documents\\nova2"}
+{"time": "2026-11-15 09:55:26", "turn": 4, "tool": "list_folder", "args": "{\"folder\": \"C:\\\\Users\\\\example\\\\Documents\\\\nova2\"}", "decision": "access-declined", "ok": false, "result": "C:\\Users\\example\\Documents\\nova2"}
 {"time": "2026-11-15 09:57:22", "turn": 5, "tool": "list_folder", "args": "{\"folder\": \"C:\\\\Users\\\\Harry\"}", "decision": "access-granted", "ok": true, "result": "C:\\Users\\Harry"}
 {"time": "2026-11-15 09:57:22", "turn": 5, "tool": "list_folder", "args": "{\"folder\": \"C:\\\\Users\\\\Harry\"}", "decision": "allowed", "ok": true, "result": "Harry has 172 items.\n[folder] .agent-browser\n[folder] .agents\n[folder] .amoeba\n[folder] .amoeba-shared\n[folder] .android\n[folder] .automaton\n[folder] .cache\n[folder] .claude\n[folder] .cline\n[folder] ."}
 {"time": "2026-11-15 09:58:41", "turn": 5, "tool": "search_drives", "args": "{\"folder\": \"C:\\\\Users\\\\Harry\", \"query\": \"nova2\"}", "decision": "confirmed", "ok": true, "result": "Found 2 matches for 'nova2' (searched C:, D:, E:):\n[folder] C:\\Users\\Harry\\Downloads\\nova2\nC:\\Users\\Harry\\Downloads\\nova2.zip\n(I stopped searching after the time limit, so there could be more.)"}
@@ -14301,14 +14301,14 @@ brain\tools\apps.py:187: _a("Todoist", "todoist|to doist", "todoist.exe", "https
 --- logs\face.log  (13 KB)
 2026-11-10 04:05:45,233 CRITICAL face: Unhandled error
 Traceback (most recent call last):
-  File "D:\henry\projects\companion\face\app.py", line 156, in _wake_gate
+  File "D:\example\projects\companion\face\app.py", line 156, in _wake_gate
     def _wake_gate(self) -> None:
     
 KeyboardInterrupt
 2026-11-10 04:06:46,647 INFO face.link: Connected to brain
 2026-11-10 04:08:21,262 CRITICAL face: Unhandled error
 Traceback (most recent call last):
-  File "D:\henry\projects\companion\face\audio.py", line 292, in _drain
+  File "D:\example\projects\companion\face\audio.py", line 292, in _drain
     def _drain(self) -> None:
     
 KeyboardInterrupt
@@ -14316,13 +14316,13 @@ KeyboardInterrupt
 2026-11-10 10:58:18,908 INFO face.link: Connected to brain
 2026-11-10 11:16:13,041 CRITICAL face: Unhandled error
 Traceback (most recent call last):
-  File "D:\henry\projects\companion\face\mascot.py", line 142, in _tick
+  File "D:\example\projects\companion\face\mascot.py", line 142, in _tick
     def _tick(self) -> None:
     
 KeyboardInterrupt
 2026-11-10 11:16:18,034 CRITICAL face: Unhandled error
 Traceback (most recent call last):
-  File "D:\henry\projects\companion\face\link.py", line 67, in _on_error
+  File "D:\example\projects\companion\face\link.py", line 67, in _on_error
     log.warning("Brain connection problem: %s (will keep retrying)", self._ws.errorString())
                                                                      ~~~~~~~~~~~~~~~~~~~~^^
 RuntimeError: libshiboken: Internal C++ object (PySide6.QtWebSockets.QWebSocket) already deleted.

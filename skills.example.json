@@ -5,7 +5,7 @@
       "name": "work mode",
       "steps": [
         {"tool": "open_app", "args": {"name": "notepad"}},
-        {"tool": "open_folder", "args": {"path": "henry"}},
+        {"tool": "open_folder", "args": {"path": "example"}},
         {"tool": "media_control", "args": {"action": "mute"}}
       ]
     }

@@ -1,6 +1,6 @@
 """Searching every drive for a file or folder by name (never by content).
 
-Breadth-first, so things near the top of a drive (like D:\\Henry) are found in a second or two. It stops on a
+Breadth-first, so things near the top of a drive (like D:\\Example) are found in a second or two. It stops on a
 time budget, skips system and junk folders, and never follows shortcuts/links.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ class Match:
 
 
 def clean_query(raw: str) -> tuple[str, str]:
-    """('the Henry folder' style text) -> (name to look for, kind). Kind is folder/file/any."""
+    """('the example folder' style text) -> (name to look for, kind). Kind is folder/file/any."""
     q = str(raw or "").strip().strip('"').strip("'")
     kind = "any"
     if FOLDER_WORDS.search(q):

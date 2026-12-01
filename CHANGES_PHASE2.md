@@ -8,9 +8,9 @@ settings and memories stay as they are. Restart Nova afterwards.
 - If `list_folder`, `open_folder`, `open_file`, `read_text_file` or `find_files` can't find something in the usual
   folders, Nova asks: "I can't find ... Want me to search all your drives?" Yes -> search; one clear match carries on
   with what you asked (e.g. lists the folder), several matches are listed.
-- A path outside the usual folders ("D:\Henry") now asks "Allow me to use ... for this session?" instead of refusing.
+- A path outside the usual folders ("D:\Example") now asks "Allow me to use ... for this session?" instead of refusing.
 - Works the same for typed chat, instant commands and Gemini Live voice (all go through the same confirm flow).
-- Voice shortcuts: "find the folder Henry on drive D", "search all drives for X", "look at drive D", "look at folder Henry".
+- Voice shortcuts: "find the folder Example on drive D", "search all drives for X", "look at drive D", "look at folder Example".
 - Your own program folder and Windows system folders can never be opened up this way.
 
 ## 2. Gemini keys rotate (voice + vision)
